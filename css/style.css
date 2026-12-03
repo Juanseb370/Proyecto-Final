@@ -16,6 +16,11 @@
     box-sizing: border-box;
 }
 
+html {
+    /* Desliza entre secciones; la preferencia de movimiento reducido se respeta abajo. */
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     line-height: 1.6;
@@ -23,20 +28,90 @@ body {
     background-color: var(--color-background);
 }
 
+/*
+ * Esta cámara es un SVG, no un modelo 3D. script.js actualiza sus variables al desplazar la página
+ * y mover el cursor: --camera-scroll-y la mueve, --camera-tilt-x/y inclinan el dibujo con perspectiva
+ * y --camera-lens-x/y desplazan solo el centro del lente para que siga el puntero. Las transiciones
+ * suavizan esos cambios y camera-breathe anima suavemente la opacidad.
+ */
+.scroll-camera {
+    position: fixed;
+    z-index: 0;
+    top: 50%;
+    right: clamp(12px, 5vw, 72px);
+    width: clamp(180px, 28vw, 320px);
+    height: auto;
+    overflow: visible;
+    color: var(--color-text);
+    opacity: 0.07;
+    pointer-events: none;
+    transform: perspective(900px)
+        translate3d(0, calc(-50% + var(--camera-scroll-y, 0px)), 0)
+        rotateX(var(--camera-tilt-x, 0deg))
+        rotateY(var(--camera-tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 220ms ease-out;
+    animation: camera-breathe 6s ease-in-out infinite;
+}
+
+.scroll-camera path,
+.scroll-camera circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.camera-lens {
+    transform-box: view-box;
+    transform-origin: 160px 135px;
+    transform: translate(var(--camera-lens-x, 0px), var(--camera-lens-y, 0px));
+    transition: transform 180ms ease-out;
+}
+
+.camera-lens-pupil,
+.camera-lens-glint {
+    fill: currentColor !important;
+}
+
+.camera-lens-glint {
+    opacity: 0.65;
+    stroke: none !important;
+}
+
+@keyframes camera-breathe {
+    0%,
+    100% {
+        opacity: 0.055;
+    }
+
+    50% {
+        opacity: 0.09;
+    }
+}
+
 header,
 main,
 footer {
+    position: relative;
+    z-index: 1;
     width: min(100% - 40px, 960px);
     margin: 0 auto;
 }
 
 header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 24px;
     padding: 20px 0;
     border-bottom: 1px solid var(--color-border);
+    background-color: rgb(0 0 0 / 92%);
+    backdrop-filter: blur(12px);
 }
 
 .brand {
@@ -87,6 +162,10 @@ a:hover {
 section {
     padding: 56px 0;
     border-bottom: 1px solid var(--color-border);
+}
+
+section[id] {
+    scroll-margin-top: 150px;
 }
 
 section h2 {
@@ -584,6 +663,15 @@ footer small {
     footer nav {
         justify-content: center;
     }
+
+    .scroll-camera {
+        right: 12px;
+        width: clamp(140px, 36vw, 200px);
+    }
+
+    section[id] {
+        scroll-margin-top: 170px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -592,5 +680,9 @@ footer small {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+    }
+
+    .scroll-camera {
+        animation: none;
     }
 }
