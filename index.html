@@ -5,14 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JAW AUDIOVISUAL</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     <header>
-        <a href="#inicio">JAW AUDIOVISUAL</a>
+        <a class="brand" href="#inicio" aria-label="JAW Audiovisual, volver al inicio">
+            <img src="img/LogoJAWaudiovisual.jpeg" alt="JAW Audiovisual">
+        </a>
 
         <nav aria-label="Navegación principal">
             <a href="#inicio">Inicio</a>
             <a href="#colecciones">Colecciones</a>
+            <a href="#galeria">Galería</a>
             <a href="#servicios">Servicios</a>
             <a href="#contacto">Contacto</a>
         </nav>
@@ -97,6 +101,95 @@
                         </p>
                     </div>
                 </article>
+            </div>
+        </section>
+
+        <section id="galeria" aria-labelledby="galleryTitle">
+            <p>Selección visual</p>
+            <h2 id="galleryTitle">Momentos en foco</h2>
+            <p class="gallery-intro">
+                Una muestra de historias capturadas a través del lente de JAW Audiovisual.
+            </p>
+
+            <div
+                class="carousel"
+                data-carousel
+                role="region"
+                aria-roledescription="carrusel"
+                aria-label="Selección de fotografías"
+            >
+                <div class="carousel-viewport">
+                    <div class="carousel-track" data-carousel-track>
+                        <figure
+                            class="carousel-slide"
+                            role="group"
+                            aria-roledescription="diapositiva"
+                            aria-label="1 de 4"
+                        >
+                            <img
+                                src="img/DSC03054.jpg"
+                                alt="Automóvil deportivo fotografiado en una carretera de montaña."
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <figcaption>Automotriz · Líneas que cuentan historias</figcaption>
+                        </figure>
+                        <figure
+                            class="carousel-slide"
+                            role="group"
+                            aria-roledescription="diapositiva"
+                            aria-label="2 de 4"
+                            aria-hidden="true"
+                        >
+                            <img
+                                src="img/DSC00224.jpg"
+                                alt="Músicos actuando durante un evento al aire libre."
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <figcaption>Eventos · Instantes para recordar</figcaption>
+                        </figure>
+                        <figure
+                            class="carousel-slide"
+                            role="group"
+                            aria-roledescription="diapositiva"
+                            aria-label="3 de 4"
+                            aria-hidden="true"
+                        >
+                            <img
+                                src="img/DSC00783.jpg"
+                                alt="Retrato de una mujer en un espacio urbano."
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <figcaption>Retrato · Presencia y carácter</figcaption>
+                        </figure>
+                        <figure
+                            class="carousel-slide"
+                            role="group"
+                            aria-roledescription="diapositiva"
+                            aria-label="4 de 4"
+                            aria-hidden="true"
+                        >
+                            <img
+                                src="img/DSC02295.jpg"
+                                alt="Ave posada en una rama entre el follaje."
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <figcaption>Naturaleza · Una pausa en el camino</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="carousel-controls">
+                    <button type="button" data-carousel-previous aria-label="Fotografía anterior">
+                        &larr;
+                    </button>
+                    <button type="button" data-carousel-next aria-label="Fotografía siguiente">
+                        &rarr;
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -233,11 +326,15 @@
     </main>
 
     <footer>
-        <div>
-            <span aria-hidden="true">●</span>
-            <span>JAW AUDIOVISUAL</span>
-        </div>
-        <p>&copy; 2026 JAW AUDIOVISUAL. Todos los derechos reservados.</p>
+        <a class="footer-brand" href="#inicio" aria-label="JAW Audiovisual, volver al inicio">
+            <img src="img/LogoJAWaudiovisual.jpeg" alt="JAW Audiovisual">
+        </a>
+        <nav aria-label="Navegación del pie de página">
+            <a href="#colecciones">Colecciones</a>
+            <a href="#galeria">Galería</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <small>&copy; 2026 JAW Audiovisual. Todos los derechos reservados.</small>
     </footer>
 </body>
 </html>
