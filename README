@@ -1,0 +1,64 @@
+# JAW Audiovisual
+
+Sitio web profesional para JAW Audiovisual, un estudio basado en Cali especializado en producción audiovisual, fotografía y contenido visual para marcas, eventos y proyectos personales.
+
+El proyecto presenta una identidad visual sobria y permite explorar tres colecciones principales, recorrer una galería interactiva y enviar solicitudes de cotización.
+
+## Características
+
+- Sitio responsivo adaptable a dispositivos móviles y escritorio.
+- Navegación por secciones: inicio, colecciones, galería, servicios y contacto.
+- Tres colecciones: automotriz y moto, eventos y bodas, urbano y retrato.
+- Carrusel de fotografías con reproducción automática y controles de navegación.
+- Galería ampliada mediante lightbox con navegación por teclado y gestos táctiles.
+- Animación interactiva de una cámara SVG que acompaña el scroll y el movimiento del cursor.
+- Formulario de cotización con validación y apertura de la aplicación de correo del visitante.
+- Diseño con soporte para la preferencia de movimiento reducido.
+- Accesibilidad básica con etiquetas, estados y navegación mediante teclado.
+
+## Tecnologías
+
+- HTML5
+- CSS3
+- JavaScript
+- SVG
+- Elemento nativo `<dialog>`
+
+No utiliza frameworks ni requiere la instalación de paquetes externos.
+
+## Formulario de contacto
+
+El formulario valida los datos y construye un correo electrónico con la información del proyecto. Como el sitio no tiene un servidor o API de envío, utiliza el protocolo `mailto:` y abre la aplicación de correo configurada en el dispositivo del usuario.
+
+El destinatario configurado es:
+
+```text
+hola@jawaudiovisual.com
+```
+
+## Estructura del proyecto
+
+```text
+Proyecto-Final/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+├── img/
+│   ├── LogoJAWaudiovisual.jpeg
+│   └── fotografías de las colecciones
+└── README
+```
+
+## Colaboradores
+
+- Daniel Campo
+- Sebastian Abadia
+- Juan Sebastian Almendra
+
+## Repositorio
+
+```text
+https://github.com/Juanseb370/Proyecto-Final.git
+```
