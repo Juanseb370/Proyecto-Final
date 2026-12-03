@@ -78,6 +78,10 @@
                             Sesiones de vehículos, autos clásicos y travesías en motocicleta con
                             encuadres dinámicos y tono sobrio.
                         </p>
+                        <button type="button" class="collection-open" data-collection="automotriz">
+                            Ver colección <span data-collection-count></span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
                     </div>
                 </article>
 
@@ -96,6 +100,10 @@
                             Cobertura documental de bodas, parejas y celebraciones con luz natural
                             y narrativa íntima.
                         </p>
+                        <button type="button" class="collection-open" data-collection="eventos">
+                            Ver colección <span data-collection-count></span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
                     </div>
                 </article>
 
@@ -114,6 +122,10 @@
                             Retratos editoriales, marca personal, cultura de calle y escenas
                             nocturnas con mirada observadora.
                         </p>
+                        <button type="button" class="collection-open" data-collection="urbano">
+                            Ver colección <span data-collection-count></span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
                     </div>
                 </article>
             </div>
@@ -204,6 +216,9 @@
                     <button type="button" data-carousel-next aria-label="Fotografía siguiente">
                         &rarr;
                     </button>
+                    <button type="button" data-carousel-zoom aria-label="Ver fotografía en pantalla completa">
+                        Ampliar
+                    </button>
                 </div>
             </div>
         </section>
@@ -276,7 +291,7 @@
             </div>
 
             <div>
-                <form id="quoteForm">
+                <form id="quoteForm" novalidate>
                     <div>
                         <label for="clientName">Nombre o Marca</label>
                         <input
@@ -334,7 +349,8 @@
                     </div>
 
                     <p>Respuesta habitual en menos de 24 horas hábiles.</p>
-                    <button type="button">Solicitar Cotización</button>
+                    <button type="submit">Solicitar Cotización</button>
+                    <p class="form-status" data-form-status role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
@@ -351,5 +367,26 @@
         </nav>
         <small>&copy; 2026 JAW Audiovisual. Todos los derechos reservados.</small>
     </footer>
+
+    <!-- Lightbox: script.js lo llena con las fotos de la colección o del carrusel que se abra. -->
+    <dialog class="lightbox" data-lightbox aria-labelledby="lightboxTitle">
+        <div class="lightbox-header">
+            <p class="lightbox-title" id="lightboxTitle" data-lightbox-title></p>
+            <p class="lightbox-counter" data-lightbox-counter></p>
+            <button type="button" class="lightbox-close" data-lightbox-close aria-label="Cerrar galería">
+                &times;
+            </button>
+        </div>
+        <figure class="lightbox-stage">
+            <img data-lightbox-image alt="">
+            <figcaption data-lightbox-caption></figcaption>
+        </figure>
+        <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Fotografía anterior">
+            &larr;
+        </button>
+        <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Fotografía siguiente">
+            &rarr;
+        </button>
+    </dialog>
 </body>
 </html>
