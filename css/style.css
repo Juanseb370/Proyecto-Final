@@ -115,6 +115,28 @@ section h2 {
     line-height: 1.8;
 }
 
+#inicio .hero-actions {
+    display: flex;
+    margin-top: 28px;
+}
+
+#inicio .hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.8rem;
+    transition: border-color 0.2s ease;
+}
+
+#inicio .hero-actions a:hover {
+    border-color: #555555;
+}
+
 #inicio p,
 #contacto p {
     color: var(--color-muted);
@@ -147,18 +169,30 @@ section h2 {
 }
 
 #collectionsGrid article {
-    padding: 24px;
+    overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: 8px;
     background-color: var(--color-surface);
     transition: border-color 0.2s ease;
 }
 
+#collectionsGrid .collection-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-border);
+}
+
+#collectionsGrid .collection-content {
+    padding: 24px;
+}
+
 #collectionsGrid article:hover {
     border-color: #3a3a3a;
 }
 
-#collectionsGrid article > p:first-child {
+#collectionsGrid .collection-content > p:first-child {
     margin: 0 0 14px;
     color: var(--color-muted);
     font-size: 0.7rem;
@@ -166,13 +200,13 @@ section h2 {
     letter-spacing: 0.14em;
 }
 
-#collectionsGrid article h3 {
+#collectionsGrid .collection-content h3 {
     margin: 0;
     font-size: 1.1rem;
     line-height: 1.35;
 }
 
-#collectionsGrid article h3 + p {
+#collectionsGrid .collection-content h3 + p {
     margin: 12px 0 0;
     color: var(--color-muted);
     font-size: 0.9rem;
