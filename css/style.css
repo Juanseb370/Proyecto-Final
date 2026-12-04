@@ -563,20 +563,6 @@ section h2 {
     background-color: #d9d9d9;
 }
 
-#quoteForm [aria-invalid="true"] {
-    border-color: var(--color-accent);
-}
-
-#quoteForm .field-error {
-    margin: 6px 0 0;
-    color: #ff6b81;
-    font-size: 0.75rem;
-}
-
-#quoteForm .field-error:empty {
-    display: none;
-}
-
 #quoteForm .form-status {
     grid-column: 1 / -1;
     color: #ff6b81;
