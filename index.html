@@ -285,7 +285,7 @@
                     </div>
                     <div>
                         <p>Correo directo</p>
-                        <a href="mailto:hola@jawaudiovisual.com">hola@jawaudiovisual.com</a>
+                        <p>hola@jawaudiovisual.com</p>
                     </div>
                 </div>
             </div>
@@ -299,7 +299,6 @@
                             name="clientName"
                             type="text"
                             placeholder="Ej. Taller Motriz / Camila"
-                            required
                         >
                     </div>
 
@@ -310,13 +309,12 @@
                             name="clientEmail"
                             type="email"
                             placeholder="nombre@empresa.com"
-                            required
                         >
                     </div>
 
                     <div>
                         <label for="projectCategory">Tipo de Proyecto</label>
-                        <select id="projectCategory" name="projectCategory" required>
+                        <select id="projectCategory" name="projectCategory">
                             <option value="" selected disabled>Selecciona una categoría</option>
                             <option value="Automotriz y Moto">Automotriz y Moto</option>
                             <option value="Eventos y Bodas">Eventos y Bodas</option>
@@ -332,8 +330,7 @@
                         <input
                             id="projectWindow"
                             name="projectWindow"
-                            type="text"
-                            placeholder="Ej. Próximo mes o fin de semana"
+                            type="date"
                         >
                     </div>
 
@@ -344,12 +341,14 @@
                             name="projectNotes"
                             rows="4"
                             placeholder="Describe brevemente qué buscas lograr, locación y formatos de entrega..."
-                            required
                         ></textarea>
                     </div>
 
-                    <p>Respuesta habitual en menos de 24 horas hábiles.</p>
-                    <button type="submit">Solicitar Cotización</button>
+                    <p>
+                        Los datos se guardan únicamente en este navegador; no se envían por correo
+                        ni a un servidor.
+                    </p>
+                    <button type="submit">Guardar datos</button>
                     <p class="form-status" data-form-status role="status" aria-live="polite"></p>
                 </form>
             </div>

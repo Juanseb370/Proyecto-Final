@@ -305,108 +305,84 @@ if (carousel) {
 }
 
 // ---------------------------------------------------------------------------
-// Formulario de cotización: valida los campos y prepara un correo con los datos.
-// Como la página no tiene servidor, el envío abre la app de correo del visitante.
+// Formulario local: solo guarda los datos cuando se pulsa el botón.
 // ---------------------------------------------------------------------------
 const quoteForm = document.querySelector("#quoteForm");
 
 if (quoteForm) {
-    const destinationEmail = "hola@jawaudiovisual.com";
     const status = quoteForm.querySelector("[data-form-status]");
+    const storageKey = "jaw-audiovisual-form-data";
+    const fields = Array.from(
+        quoteForm.querySelectorAll("input[name], select[name], textarea[name]")
+    );
 
-    // Reglas de cada campo: devuelven un mensaje de error o una cadena vacía si está bien.
-    const rules = {
-        clientName: (field) => {
-            if (!field.value.trim()) return "Escribe tu nombre o el de tu marca.";
-            if (field.value.trim().length < 2) return "El nombre debe tener al menos 2 caracteres.";
-            return "";
-        },
-        clientEmail: (field) => {
-            if (!field.value.trim()) return "Escribe tu correo electrónico.";
-            if (field.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim())) {
-                return "Revisa el correo, parece incompleto (ej. nombre@empresa.com).";
+    const isRecord = (value) =>
+        typeof value === "object" && value !== null && !Array.isArray(value);
+
+    const saveFormData = () => {
+        const formData = Object.fromEntries(
+            fields.map((field) => [field.name, field.value])
+        );
+
+        let records = [];
+
+        try {
+            const storedData = window.localStorage.getItem(storageKey);
+
+            if (storedData) {
+                const parsedData = JSON.parse(storedData);
+
+                if (Array.isArray(parsedData)) {
+                    if (!parsedData.every(isRecord)) {
+                        throw new TypeError("El almacenamiento contiene registros inválidos.");
+                    }
+                    records = parsedData;
+                } else if (isRecord(parsedData)) {
+                    records = [parsedData];
+                } else {
+                    throw new TypeError("El almacenamiento no contiene registros válidos.");
+                }
             }
-            return "";
-        },
-        projectCategory: (field) => (field.value ? "" : "Selecciona el tipo de proyecto."),
-        projectNotes: (field) => {
-            const length = field.value.trim().length;
-            if (!length) return "Cuéntanos brevemente qué necesitas.";
-            if (length < 15) return "Añade un poco más de detalle (mínimo 15 caracteres).";
-            return "";
-        },
-    };
-
-    // Crea (una sola vez) el párrafo de error debajo del campo y lo enlaza para lectores de pantalla.
-    const getErrorElement = (field) => {
-        let error = field.parentElement.querySelector(".field-error");
-        if (!error) {
-            error = document.createElement("p");
-            error.className = "field-error";
-            error.id = `${field.id}Error`;
-            field.parentElement.append(error);
-            field.setAttribute("aria-describedby", error.id);
+        } catch (error) {
+            status.classList.remove("is-success");
+            status.textContent =
+                "No se pudieron leer los datos guardados; no se modificaron.";
+            console.error(
+                "No se pudieron leer los registros del formulario en Local Storage.",
+                error
+            );
+            return false;
         }
-        return error;
+
+        try {
+            window.localStorage.setItem(
+                storageKey,
+                JSON.stringify([...records, formData])
+            );
+            return true;
+        } catch (error) {
+            status.classList.remove("is-success");
+            status.textContent = "No se pudieron guardar los datos en este navegador.";
+            console.error(
+                "No se pudieron guardar los datos del formulario en Local Storage.",
+                error
+            );
+            return false;
+        }
     };
-
-    const validateField = (field) => {
-        const message = rules[field.name] ? rules[field.name](field) : "";
-        const error = getErrorElement(field);
-        error.textContent = message;
-        field.setAttribute("aria-invalid", String(Boolean(message)));
-        return !message;
-    };
-
-    const fields = Array.from(quoteForm.elements).filter((element) => rules[element.name]);
-
-    fields.forEach((field) => {
-        // Valida al salir del campo y, si ya mostró error, también mientras se corrige.
-        field.addEventListener("blur", () => {
-            if (field.value.trim()) validateField(field);
-        });
-        field.addEventListener("input", () => {
-            if (field.getAttribute("aria-invalid") === "true") validateField(field);
-        });
-        field.addEventListener("change", () => {
-            if (field.tagName === "SELECT") validateField(field);
-        });
-    });
 
     quoteForm.addEventListener("submit", (event) => {
         event.preventDefault();
-        status.textContent = "";
         status.classList.remove("is-success");
 
-        const invalidFields = fields.filter((field) => !validateField(field));
-        if (invalidFields.length) {
-            invalidFields[0].focus();
-            status.textContent = invalidFields.length === 1
-                ? "Hay 1 campo por revisar."
-                : `Hay ${invalidFields.length} campos por revisar.`;
+        if (!fields.some((field) => field.value.trim())) {
+            status.textContent = "Escribe algún dato antes de guardarlo.";
             return;
         }
 
-        const data = new FormData(quoteForm);
-        const value = (name) => String(data.get(name) || "").trim();
-        const subject = `Cotización: ${value("projectCategory")} · ${value("clientName")}`;
-        const body = [
-            `Nombre o marca: ${value("clientName")}`,
-            `Correo: ${value("clientEmail")}`,
-            `Tipo de proyecto: ${value("projectCategory")}`,
-            `Fecha estimada: ${value("projectWindow") || "Por definir"}`,
-            "",
-            "Detalles del proyecto:",
-            value("projectNotes"),
-        ].join("\n");
-
-        window.location.href =
-            `mailto:${destinationEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (!saveFormData()) return;
 
         status.classList.add("is-success");
-        status.textContent =
-            `¡Listo! Abrimos tu app de correo con la solicitud. Si no se abrió, escríbenos a ${destinationEmail}.`;
-        quoteForm.reset();
-        fields.forEach((field) => field.removeAttribute("aria-invalid"));
+        status.textContent = "Datos guardados en este navegador.";
     });
 }
